@@ -1,11 +1,15 @@
 <div class="archive-list">
     <ul class="archive">
-        <% page.posts.each(function (post) { %>
+        <% var lastYear = ''; %>
+        <% page.posts.sort('-date').each(function (post) { %>
+        <% var curYear = post.date.year(); %>
+        <% if (lastYear !== curYear) { %>
+        <li class="archive-year"><h3><%= curYear %></h3></li>
+        <% lastYear = curYear; } %>
         <li>
             <span class="archive-date"><%= date(post.date, "YYYY.MM.DD") %></span>
             <div class="archive-main">
-                <a class="archive-title" href="<%- url_for(post.path) %>"><%= post.title %></a>
-                <!-- <a class="read-more" href="<%- url_for(post.path) %>"> ... </a> -->
+                <a class="archive-title" href="<%= url_for(post.path) %>"><%= post.title %></a>
             </div>
         </li>
         <% }) %>
